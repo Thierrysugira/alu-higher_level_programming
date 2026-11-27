@@ -1,0 +1,116 @@
+The ``0-add_integer`` module
+============================
+
+Using ``add_integer``
+---------------------
+
+Import the function:
+
+    >>> add_integer = __import__('0-add_integer').add_integer
+
+Two integers:
+
+    >>> add_integer(1, 2)
+    3
+
+A positive and a negative integer:
+
+    >>> add_integer(100, -2)
+    98
+
+Only one argument, so b is 98:
+
+    >>> add_integer(2)
+    100
+
+Two negative integers:
+
+    >>> add_integer(-5, -7)
+    -12
+
+Zero:
+
+    >>> add_integer(0, 0)
+    0
+
+A float is cast to an integer first:
+
+    >>> add_integer(100.3, -2)
+    98
+
+Two floats:
+
+    >>> add_integer(2.9, 3.9)
+    5
+
+A negative float is cast toward zero:
+
+    >>> add_integer(-2.9, 0)
+    -2
+
+Big numbers:
+
+    >>> add_integer(10 ** 12, 1)
+    1000000000001
+
+A string for b:
+
+    >>> add_integer(4, "School")
+    Traceback (most recent call last):
+    TypeError: b must be an integer
+
+A string for a:
+
+    >>> add_integer("School", 4)
+    Traceback (most recent call last):
+    TypeError: a must be an integer
+
+None for a:
+
+    >>> add_integer(None)
+    Traceback (most recent call last):
+    TypeError: a must be an integer
+
+None for b:
+
+    >>> add_integer(1, None)
+    Traceback (most recent call last):
+    TypeError: b must be an integer
+
+A list and a tuple:
+
+    >>> add_integer([1], 2)
+    Traceback (most recent call last):
+    TypeError: a must be an integer
+
+    >>> add_integer(1, (2,))
+    Traceback (most recent call last):
+    TypeError: b must be an integer
+
+A dictionary:
+
+    >>> add_integer({"a": 1})
+    Traceback (most recent call last):
+    TypeError: a must be an integer
+
+When both are wrong, a is checked first:
+
+    >>> add_integer("a", "b")
+    Traceback (most recent call last):
+    TypeError: a must be an integer
+
+Infinity and NaN cannot be cast to integers:
+
+    >>> add_integer(float('inf'))
+    Traceback (most recent call last):
+    OverflowError: cannot convert float infinity to integer
+
+    >>> add_integer(1, float('nan'))
+    Traceback (most recent call last):
+    ValueError: cannot convert float NaN to integer
+
+No arguments at all:
+
+    >>> add_integer()  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+    TypeError: ...add_integer() missing 1 required positional argument: 'a'

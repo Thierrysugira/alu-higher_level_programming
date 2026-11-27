@@ -1,0 +1,75 @@
+The ``3-say_my_name`` module
+============================
+
+Using ``say_my_name``
+---------------------
+
+Import the function:
+
+    >>> say_my_name = __import__('3-say_my_name').say_my_name
+
+A first and a last name:
+
+    >>> say_my_name("John", "Smith")
+    My name is John Smith
+
+    >>> say_my_name("Walter", "White")
+    My name is Walter White
+
+Only a first name (the output ends with a space):
+
+    >>> say_my_name("Bob")
+    My name is Bob 
+
+An empty first name:
+
+    >>> say_my_name("", "White")
+    My name is  White
+
+Names with spaces, digits and symbols are still strings:
+
+    >>> say_my_name("Jean Paul", "O'Neil-2")
+    My name is Jean Paul O'Neil-2
+
+Non-ASCII names:
+
+    >>> say_my_name("Zoë", "Müller")
+    My name is Zoë Müller
+
+An integer as first name:
+
+    >>> say_my_name(12, "White")
+    Traceback (most recent call last):
+    TypeError: first_name must be a string
+
+An integer as last name:
+
+    >>> say_my_name("John", 12)
+    Traceback (most recent call last):
+    TypeError: last_name must be a string
+
+None, a list and a dictionary:
+
+    >>> say_my_name(None)
+    Traceback (most recent call last):
+    TypeError: first_name must be a string
+
+    >>> say_my_name("John", ["Smith"])
+    Traceback (most recent call last):
+    TypeError: last_name must be a string
+
+    >>> say_my_name({"a": 1}, "b")
+    Traceback (most recent call last):
+    TypeError: first_name must be a string
+
+When both are wrong, first_name is checked first:
+
+    >>> say_my_name(1, 2)
+    Traceback (most recent call last):
+    TypeError: first_name must be a string
+
+No arguments at all:
+
+    >>> say_my_name()  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+    TypeError: ...say_my_name() missing 1 required positional argument: 'first_name'

@@ -1,0 +1,116 @@
+The ``5-text_indentation`` module
+=================================
+
+Using ``text_indentation``
+--------------------------
+
+Import the function:
+
+    >>> text_indentation = __import__('5-text_indentation').text_indentation
+
+The output of this function does not end with a new line when the text does
+not end with ``.``, ``?`` or ``:``. A ``|`` is printed after it in the examples
+below to show where the output stops.
+
+A text without special characters:
+
+    >>> text_indentation("Hello world"); print("|")
+    Hello world|
+
+A sentence ending with a dot:
+
+    >>> text_indentation("Hello.")
+    Hello.
+    <BLANKLINE>
+
+Two sentences:
+
+    >>> text_indentation("Hello. World"); print("|")
+    Hello.
+    <BLANKLINE>
+    World|
+
+Every special character:
+
+    >>> text_indentation("One. Two? Three: Four"); print("|")
+    One.
+    <BLANKLINE>
+    Two?
+    <BLANKLINE>
+    Three:
+    <BLANKLINE>
+    Four|
+
+Spaces at the beginning and at the end of lines are removed:
+
+    >>> text_indentation("   Hello   .   World   ?   End   "); print("|")
+    Hello   .
+    <BLANKLINE>
+    World   ?
+    <BLANKLINE>
+    End|
+
+Special characters one after the other:
+
+    >>> text_indentation("What?.:")
+    What?
+    <BLANKLINE>
+    .
+    <BLANKLINE>
+    :
+    <BLANKLINE>
+
+An empty string:
+
+    >>> text_indentation(""); print("|")
+    |
+
+Only spaces:
+
+    >>> text_indentation("     "); print("|")
+    |
+
+Only a special character:
+
+    >>> text_indentation("?")
+    ?
+    <BLANKLINE>
+
+A longer text:
+
+    >>> text_indentation("Quonam modo? Utrum igitur tibi litteram videor? Non autem hoc: igitur ne illud quidem. Iam ruinas videres"); print("|")
+    Quonam modo?
+    <BLANKLINE>
+    Utrum igitur tibi litteram videor?
+    <BLANKLINE>
+    Non autem hoc:
+    <BLANKLINE>
+    igitur ne illud quidem.
+    <BLANKLINE>
+    Iam ruinas videres|
+
+A number:
+
+    >>> text_indentation(12)
+    Traceback (most recent call last):
+    TypeError: text must be a string
+
+None, a list and a dictionary:
+
+    >>> text_indentation(None)
+    Traceback (most recent call last):
+    TypeError: text must be a string
+
+    >>> text_indentation(["a."])
+    Traceback (most recent call last):
+    TypeError: text must be a string
+
+    >>> text_indentation({"a": "b"})
+    Traceback (most recent call last):
+    TypeError: text must be a string
+
+No arguments at all:
+
+    >>> text_indentation()  # doctest: +ELLIPSIS
+    Traceback (most recent call last):
+    TypeError: ...text_indentation() missing 1 required positional argument: 'text'
