@@ -24,36 +24,63 @@ Floats are accepted:
     >>> print(lazy_matrix_mul([[1.5, 2]], [[2], [0.5]]))
     [[4.]]
 
-Matrices that can't be multiplied (the message depends on the NumPy
-version, so only the exception type is checked):
+The exceptions below are the ones raised by NumPy 1.15.0.
 
-    >>> lazy_matrix_mul([[1, 2]], [[1, 2]])  # doctest: +IGNORE_EXCEPTION_DETAIL
-    Traceback (most recent call last):
-    ...
-    ValueError: shapes (1,2) and (1,2) not aligned: 2 (dim 1) != 1 (dim 0)
+m_a is a list of lists and m_b is a string:
 
-Arguments that are scalars:
-
-    >>> lazy_matrix_mul(1, [[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    >>> lazy_matrix_mul([[1, 2]], "abc")
     Traceback (most recent call last):
     ...
     ValueError: Scalar operands are not allowed, use '*' instead
 
-Empty matrices:
+m_a is a scalar:
+
+    >>> lazy_matrix_mul(1, [[1]])
+    Traceback (most recent call last):
+    ...
+    ValueError: Scalar operands are not allowed, use '*' instead
+
+Empty matrices (only the exception type is checked):
 
     >>> lazy_matrix_mul([], [[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
     Traceback (most recent call last):
     ...
     ValueError: shapes (0,) and (1,1) not aligned: 0 (dim 0) != 1 (dim 0)
 
-Elements that are not integers or floats (NumPy raises a subclass of
-TypeError, so the type is checked with isinstance):
+m_a contains elements that are not numbers:
 
-    >>> try:
-    ...     lazy_matrix_mul([[1, "a"]], [[1], [2]])
-    ... except Exception as e:
-    ...     print(isinstance(e, TypeError))
-    True
+    >>> lazy_matrix_mul([["a", "b"]], [[1], [2]])
+    Traceback (most recent call last):
+    ...
+    TypeError: invalid data type for einsum
+
+m_b contains elements that are not numbers:
+
+    >>> lazy_matrix_mul([[1, 2]], [["a"], ["b"]])
+    Traceback (most recent call last):
+    ...
+    TypeError: invalid data type for einsum
+
+Rows of different sizes in m_a:
+
+    >>> lazy_matrix_mul([[1, 2], [3]], [[1], [2]])
+    Traceback (most recent call last):
+    ...
+    ValueError: setting an array element with a sequence.
+
+Rows of different sizes in m_b:
+
+    >>> lazy_matrix_mul([[1]], [[1, 2], [3]])
+    Traceback (most recent call last):
+    ...
+    ValueError: setting an array element with a sequence.
+
+Matrices that can't be multiplied:
+
+    >>> lazy_matrix_mul([[1, 2]], [[1, 2]])
+    Traceback (most recent call last):
+    ...
+    ValueError: shapes (1,2) and (1,2) not aligned: 2 (dim 1) != 1 (dim 0)
 
 Missing arguments:
 
