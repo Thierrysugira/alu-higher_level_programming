@@ -14,3 +14,4 @@ Python scripts that make HTTP requests with `urllib` and `requests`.
 | `7-error_code.py` | Displays the body or the error code if status >= 400 (`requests`) |
 | `8-json_api.py` | Searches a user by letter via POST and prints the JSON result |
 | `10-my_github.py` | Displays the GitHub user id using Basic Authentication |
+| `100-github_commits.py` | Lists the 10 most recent commits of a GitHub repository |
