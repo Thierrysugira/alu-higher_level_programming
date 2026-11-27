@@ -1,0 +1,98 @@
+The ``100-matrix_mul`` module
+=============================
+
+Using ``matrix_mul``
+--------------------
+
+Import the function:
+
+    >>> matrix_mul = __import__('100-matrix_mul').matrix_mul
+
+Two square matrices of integers:
+
+    >>> matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]])
+    [[7, 10], [15, 22]]
+
+Matrices of different shapes:
+
+    >>> matrix_mul([[1, 2]], [[3, 4], [5, 6]])
+    [[13, 16]]
+
+Floats are accepted:
+
+    >>> matrix_mul([[1.5, 2]], [[2], [0.5]])
+    [[4.0]]
+
+Matrices that can't be multiplied:
+
+    >>> matrix_mul([[1, 2]], [[1, 2]])
+    Traceback (most recent call last):
+    ...
+    ValueError: m_a and m_b can't be multiplied
+
+Arguments that are not lists:
+
+    >>> matrix_mul("hello", [[1]])
+    Traceback (most recent call last):
+    ...
+    TypeError: m_a must be a list
+
+    >>> matrix_mul([[1]], 5)
+    Traceback (most recent call last):
+    ...
+    TypeError: m_b must be a list
+
+Arguments that are not lists of lists:
+
+    >>> matrix_mul([1, 2], [[1]])
+    Traceback (most recent call last):
+    ...
+    TypeError: m_a must be a list of lists
+
+    >>> matrix_mul([[1]], [[1], 2])
+    Traceback (most recent call last):
+    ...
+    TypeError: m_b must be a list of lists
+
+Empty matrices:
+
+    >>> matrix_mul([], [[1]])
+    Traceback (most recent call last):
+    ...
+    ValueError: m_a can't be empty
+
+    >>> matrix_mul([[1]], [[]])
+    Traceback (most recent call last):
+    ...
+    ValueError: m_b can't be empty
+
+Elements that are not integers or floats:
+
+    >>> matrix_mul([[1, "a"]], [[1], [2]])
+    Traceback (most recent call last):
+    ...
+    TypeError: m_a should contain only integers or floats
+
+    >>> matrix_mul([[1]], [[None]])
+    Traceback (most recent call last):
+    ...
+    TypeError: m_b should contain only integers or floats
+
+Rows of different sizes:
+
+    >>> matrix_mul([[1, 2], [3]], [[1], [2]])
+    Traceback (most recent call last):
+    ...
+    TypeError: each row of m_a must be of the same size
+
+    >>> matrix_mul([[1]], [[1, 2], [3]])
+    Traceback (most recent call last):
+    ...
+    TypeError: each row of m_b must be of the same size
+
+Checks are made in order, m_a before m_b:
+
+    >>> matrix_mul("a", "b")
+    Traceback (most recent call last):
+    ...
+    TypeError: m_a must be a list

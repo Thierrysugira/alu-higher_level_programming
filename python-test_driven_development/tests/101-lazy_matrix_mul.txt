@@ -1,0 +1,56 @@
+The ``101-lazy_matrix_mul`` module
+==================================
+
+Using ``lazy_matrix_mul``
+-------------------------
+
+Import the function:
+
+    >>> lazy_matrix_mul = __import__('101-lazy_matrix_mul').lazy_matrix_mul
+
+Two square matrices of integers:
+
+    >>> print(lazy_matrix_mul([[1, 2], [3, 4]], [[1, 2], [3, 4]]))
+    [[ 7 10]
+     [15 22]]
+
+Matrices of different shapes:
+
+    >>> print(lazy_matrix_mul([[1, 2]], [[3, 4], [5, 6]]))
+    [[13 16]]
+
+Floats are accepted:
+
+    >>> print(lazy_matrix_mul([[1.5, 2]], [[2], [0.5]]))
+    [[4.]]
+
+Matrices that can't be multiplied (the message depends on the NumPy
+version, so only the exception type is checked):
+
+    >>> lazy_matrix_mul([[1, 2]], [[1, 2]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ...
+    ValueError: shapes (1,2) and (1,2) not aligned: 2 (dim 1) != 1 (dim 0)
+
+Arguments that are scalars:
+
+    >>> lazy_matrix_mul(1, [[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ...
+    ValueError: Scalar operands are not allowed, use '*' instead
+
+Empty matrices:
+
+    >>> lazy_matrix_mul([], [[1]])  # doctest: +IGNORE_EXCEPTION_DETAIL
+    Traceback (most recent call last):
+    ...
+    ValueError: shapes (0,) and (1,1) not aligned: 0 (dim 0) != 1 (dim 0)
+
+Elements that are not integers or floats (NumPy raises a subclass of
+TypeError, so the type is checked with isinstance):
+
+    >>> try:
+    ...     lazy_matrix_mul([[1, "a"]], [[1], [2]])
+    ... except Exception as e:
+    ...     print(isinstance(e, TypeError))
+    True
