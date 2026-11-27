@@ -4,6 +4,7 @@
 Defines the Base class, which manages the id attribute of all the
 other classes of the project and handles their JSON serialization.
 """
+import csv
 import json
 
 
@@ -96,3 +97,47 @@ class Base:
         except IOError:
             return []
         return [cls.create(**d) for d in list_dicts]
+
+    @classmethod
+    def _csv_fields(cls):
+        """Return the ordered attribute names saved in a CSV row."""
+        if cls.__name__ == "Rectangle":
+            return ["id", "width", "height", "x", "y"]
+        return ["id", "size", "x", "y"]
+
+    @classmethod
+    def save_to_file_csv(cls, list_objs):
+        """Write the CSV representation of list_objs to a file.
+
+        The file is named <Class name>.csv and is overwritten if it
+        already exists. A Rectangle row is id,width,height,x,y and a
+        Square row is id,size,x,y.
+
+        Args:
+            list_objs (list): a list of instances inheriting from Base.
+        """
+        if list_objs is None:
+            list_objs = []
+        fields = cls._csv_fields()
+        filename = cls.__name__ + ".csv"
+        with open(filename, "w", newline="") as csvfile:
+            writer = csv.writer(csvfile)
+            for obj in list_objs:
+                dictionary = obj.to_dictionary()
+                writer.writerow([dictionary[f] for f in fields])
+
+    @classmethod
+    def load_from_file_csv(cls):
+        """Return a list of instances loaded from <Class name>.csv.
+
+        If the file doesn't exist, an empty list is returned.
+        """
+        fields = cls._csv_fields()
+        filename = cls.__name__ + ".csv"
+        try:
+            with open(filename, "r", newline="") as csvfile:
+                rows = [row for row in csv.reader(csvfile) if row]
+        except IOError:
+            return []
+        return [cls.create(**{f: int(v) for f, v in zip(fields, row)})
+                for row in rows]

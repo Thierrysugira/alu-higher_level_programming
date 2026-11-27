@@ -17,7 +17,8 @@ class TestBase(unittest.TestCase):
 
     def tearDown(self):
         """Remove the JSON files created by the tests."""
-        for name in ("Base.json", "Rectangle.json", "Square.json"):
+        for name in ("Base.json", "Rectangle.json", "Square.json",
+                     "Rectangle.csv", "Square.csv"):
             if os.path.exists(name):
                 os.remove(name)
 
@@ -168,6 +169,66 @@ class TestBase(unittest.TestCase):
         Rectangle.save_to_file([Rectangle(1, 1), Rectangle(2, 2)])
         Rectangle.load_from_file()
         self.assertEqual(Square(1).id, 5)
+
+    def test_save_to_file_csv_rectangles(self):
+        """Rectangles are saved in Rectangle.csv."""
+        Rectangle.save_to_file_csv([Rectangle(10, 7, 2, 8, 1),
+                                    Rectangle(2, 4, 0, 0, 2)])
+        with open("Rectangle.csv") as f:
+            self.assertEqual(f.read().split(), ["1,10,7,2,8", "2,2,4,0,0"])
+
+    def test_save_to_file_csv_squares(self):
+        """Squares are saved in Square.csv."""
+        Square.save_to_file_csv([Square(5, 1, 2, 3)])
+        with open("Square.csv") as f:
+            self.assertEqual(f.read().split(), ["3,5,1,2"])
+
+    def test_save_to_file_csv_none(self):
+        """None and an empty list give an empty file."""
+        Rectangle.save_to_file_csv(None)
+        with open("Rectangle.csv") as f:
+            self.assertEqual(f.read(), "")
+        Square.save_to_file_csv([])
+        with open("Square.csv") as f:
+            self.assertEqual(f.read(), "")
+
+    def test_save_to_file_csv_overwrites(self):
+        """An existing CSV file is overwritten."""
+        Rectangle.save_to_file_csv([Rectangle(1, 2, 0, 0, 1)])
+        Rectangle.save_to_file_csv([Rectangle(3, 4, 0, 0, 2)])
+        with open("Rectangle.csv") as f:
+            self.assertEqual(f.read().split(), ["2,3,4,0,0"])
+
+    def test_load_from_file_csv_missing(self):
+        """A missing CSV file gives an empty list."""
+        self.assertEqual(Rectangle.load_from_file_csv(), [])
+        self.assertEqual(Square.load_from_file_csv(), [])
+
+    def test_load_from_file_csv_empty(self):
+        """An empty CSV file gives an empty list."""
+        Rectangle.save_to_file_csv([])
+        self.assertEqual(Rectangle.load_from_file_csv(), [])
+
+    def test_csv_round_trip_rectangles(self):
+        """Rectangles survive a CSV save and load."""
+        rects = [Rectangle(10, 7, 2, 8), Rectangle(2, 4)]
+        Rectangle.save_to_file_csv(rects)
+        loaded = Rectangle.load_from_file_csv()
+        self.assertEqual(len(loaded), 2)
+        for old, new in zip(rects, loaded):
+            self.assertIsInstance(new, Rectangle)
+            self.assertIsNot(old, new)
+            self.assertEqual(str(old), str(new))
+
+    def test_csv_round_trip_squares(self):
+        """Squares survive a CSV save and load."""
+        squares = [Square(5), Square(7, 9, 1)]
+        Square.save_to_file_csv(squares)
+        loaded = Square.load_from_file_csv()
+        self.assertEqual(len(loaded), 2)
+        for old, new in zip(squares, loaded):
+            self.assertIsInstance(new, Square)
+            self.assertEqual(str(old), str(new))
 
 
 if __name__ == "__main__":
