@@ -14,3 +14,11 @@ Run the tests from this directory:
 ```
 python3 -m unittest discover tests
 ```
+
+## CSV serialization (advanced)
+
+`Base.save_to_file_csv(list_objs)` and `Base.load_from_file_csv()` save and
+load instances in `<Class name>.csv`:
+
+- Rectangle: `<id>,<width>,<height>,<x>,<y>`
+- Square: `<id>,<size>,<x>,<y>`
